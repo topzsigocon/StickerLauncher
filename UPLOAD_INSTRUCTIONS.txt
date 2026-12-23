@@ -1,0 +1,21 @@
+STICKER LAUNCHER — GITHUB INITIAL UPLOAD
+Batch 0.12 WIP
+
+CONTENTS
+- StickerLauncher/: complete project tree from Batch 0.12 WIP.
+- UPLOAD_MANIFEST.json: included file paths, sizes and SHA-256 checksums.
+
+IMPORTANT
+This is an INITIAL IMPORT package, not a small delta patch. It assumes the target GitHub repository is empty or does not yet contain this project. The remote repository was not inspected. If your GitHub repo already contains an older Sticker Launcher version, do NOT blindly upload this package over it; first compare the repo contents or send me its ZIP/export so I can create a true changed-files-only patch.
+
+HOW TO UPLOAD ON GITHUB MOBILE/WEB
+1. Open the intended GitHub repository.
+2. Use Add file → Upload files.
+3. Extract this ZIP on a device/computer first; GitHub's upload page generally expects files, not a ZIP archive to unpack as a repository.
+4. Upload the contents of the StickerLauncher folder while preserving their directory structure.
+5. Commit with a message such as: Import Sticker Launcher Batch 0.12 WIP.
+
+STATUS / CAUTION
+Batch 0.12 is a work-in-progress audit checkpoint, not a release-ready build. The audit recorded 93/93 static source-contract checks passing. Full Android Gradle build, JUnit, Room runtime/migration, SAF round-trip, emulator and physical-device validation remain outstanding. The project record identifies Batch 0.9 as the last release-verified baseline.
+
+Do not upload the ZIP file itself as a single repository file. Do not rename or flatten folders.

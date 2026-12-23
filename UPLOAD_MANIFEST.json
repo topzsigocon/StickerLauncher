@@ -1,0 +1,526 @@
+{
+  "package": "Sticker Launcher GitHub Initial Upload Patch",
+  "source_checkpoint": "StickerLauncher_Batch_0.12_WIP_FullProject.zip",
+  "comparison_baseline": "Empty/new GitHub repository (assumed; remote repository was not inspected)",
+  "patch_type": "initial repository import; all project files are treated as new",
+  "target_root": "StickerLauncher/",
+  "file_count": 103,
+  "files": [
+    {
+      "path": "StickerLauncher/.gitignore",
+      "size_bytes": 59,
+      "sha256": "bdfea32b06d7d7cc3c7ea3bf6e8ebea7225fcedfe1e56235b150bef4bce6093f"
+    },
+    {
+      "path": "StickerLauncher/CHANGELOG.md",
+      "size_bytes": 9311,
+      "sha256": "841b5c0cef27d392d9d2bddca309b57f754402c7c78d66572a4caaa77dbf9127"
+    },
+    {
+      "path": "StickerLauncher/CHECKSUMS.json",
+      "size_bytes": 13813,
+      "sha256": "1e729c28069120f2e56b5b392730b7324dd9e39fe6ba0aa56e575c6b9bee8c43"
+    },
+    {
+      "path": "StickerLauncher/README.md",
+      "size_bytes": 5347,
+      "sha256": "842b6e0605706da034381d0691a33fd447dbb11c1ff13e8b36926ebd4d62aebc"
+    },
+    {
+      "path": "StickerLauncher/app/build.gradle.kts",
+      "size_bytes": 1215,
+      "sha256": "7875a97a660888e5e75c9ca1ea125b5eca440145817b723e8256ef65e91b5183"
+    },
+    {
+      "path": "StickerLauncher/app/src/main/AndroidManifest.xml",
+      "size_bytes": 1083,
+      "sha256": "f971798d4b3e2a6dcadf6ca0ddde62cb96b14f4b8dcc28dad76fb9aa5ad3ed62"
+    },
+    {
+      "path": "StickerLauncher/app/src/main/java/com/stickerlauncher/app/MainActivity.kt",
+      "size_bytes": 4313,
+      "sha256": "5146f689ec8c5ae763f66ec382708be43ec8511165eb2f0b564b4fddc64863f1"
+    },
+    {
+      "path": "StickerLauncher/app/src/main/java/com/stickerlauncher/app/MiniWorldsScreen.kt",
+      "size_bytes": 10780,
+      "sha256": "798b21c6f9cfb47f7eacd72f52196e6354a7a6361f43f358968d303936cf3917"
+    },
+    {
+      "path": "StickerLauncher/app/src/main/java/com/stickerlauncher/app/ThemeCatalogRepository.kt",
+      "size_bytes": 15336,
+      "sha256": "f09b683ade52533d0a483662b78bce4e1d18e76357df1dbb5ccac8625ec2db74"
+    },
+    {
+      "path": "StickerLauncher/app/src/main/java/com/stickerlauncher/app/ThemeLibraryScreen.kt",
+      "size_bytes": 16054,
+      "sha256": "9882e0611477aa91dc3c428a7e179c23b81164634e1449534106b875e37891b1"
+    },
+    {
+      "path": "StickerLauncher/app/src/main/res/values/styles.xml",
+      "size_bytes": 437,
+      "sha256": "f51b16443e8c4b7aa280a0e805ec1ba35983535e3f3e01701ba5206678af8aea"
+    },
+    {
+      "path": "StickerLauncher/build.gradle.kts",
+      "size_bytes": 269,
+      "sha256": "267325f8311650b0e6340064eeef3b74b4b26ed358b7169739987ed4bc12298a"
+    },
+    {
+      "path": "StickerLauncher/core/database/build.gradle.kts",
+      "size_bytes": 536,
+      "sha256": "434ca825b321cc1326af9f635bff6418a0c4f4878e0845a623180cb67f34455d"
+    },
+    {
+      "path": "StickerLauncher/core/database/src/main/java/com/stickerlauncher/core/database/StickerLauncherDatabase.kt",
+      "size_bytes": 3032,
+      "sha256": "68e12fcaeb668e9d609ce7ddae6f9ac12bdd8b70e6b7177a1765f2c421b888d3"
+    },
+    {
+      "path": "StickerLauncher/core/database/src/main/java/com/stickerlauncher/core/database/ThemeEntity.kt",
+      "size_bytes": 657,
+      "sha256": "0fa3830d928171c3e91ce62a1337e581f1882f3bae87ddae429b58280c91c177"
+    },
+    {
+      "path": "StickerLauncher/core/database/src/main/java/com/stickerlauncher/core/database/WorkspaceDao.kt",
+      "size_bytes": 6123,
+      "sha256": "be1eab42f242ce86cf9930ce4b960ac9eb6d3c06d385a08f11d01ba846b0b66c"
+    },
+    {
+      "path": "StickerLauncher/core/database/src/main/java/com/stickerlauncher/core/database/WorkspaceEntities.kt",
+      "size_bytes": 2664,
+      "sha256": "975346af2de6b79117baf767120d53c1f002a65bf819ac5c76a6149bca9015db"
+    },
+    {
+      "path": "StickerLauncher/core/designsystem/build.gradle.kts",
+      "size_bytes": 477,
+      "sha256": "a7d48bf744a90591e5bda55918f52bff3b2b1c71e65c80de2ad1ebe38a130dae"
+    },
+    {
+      "path": "StickerLauncher/core/designsystem/src/main/java/com/stickerlauncher/core/designsystem/StickerLauncherTheme.kt",
+      "size_bytes": 1770,
+      "sha256": "fc7bf831b4836ce977462ce813b7abec433ff2b78932a8dfc5116d486f8b573d"
+    },
+    {
+      "path": "StickerLauncher/documentation/architecture/FOUNDATION.md",
+      "size_bytes": 2214,
+      "sha256": "b6a3c8533351c47bd1677ef5d6dbfae04e3f511c38d4bfa216000694a467e3d0"
+    },
+    {
+      "path": "StickerLauncher/documentation/architecture/MINI-WORLDS.md",
+      "size_bytes": 1360,
+      "sha256": "8cf064c0ccb8683c5e6ee5ec58fa9e68ee217e4749392bf4a0c9823a217f0757"
+    },
+    {
+      "path": "StickerLauncher/documentation/architecture/STICKER-ENGINE.md",
+      "size_bytes": 2595,
+      "sha256": "790dc4a4f089cdd9ff963f89fed3b2df44c4734ef0ecd2aecacbd38d9d13ecfe"
+    },
+    {
+      "path": "StickerLauncher/documentation/architecture/WORKSPACE-PERSISTENCE.md",
+      "size_bytes": 1950,
+      "sha256": "d1347e3f7cf0bf0f66d504c70e62a3e9dbe4c7c3360ffcb40e682e5ba9f3503f"
+    },
+    {
+      "path": "StickerLauncher/documentation/architecture/mini-worlds.md",
+      "size_bytes": 514,
+      "sha256": "005a8c9ec955fafb871608fa53441228559d0bf5ede80121722164f1526031f8"
+    },
+    {
+      "path": "StickerLauncher/documentation/decisions/ADR-016-toolchain.md",
+      "size_bytes": 452,
+      "sha256": "4f285824e868f0385604cbfba80ba5a93c76c115b27c8fe64d74121d4eb94892"
+    },
+    {
+      "path": "StickerLauncher/documentation/previews/mini-worlds-concept.png",
+      "size_bytes": 1849275,
+      "sha256": "779697764035e1b6590802c88a42f7106fa787e3f26d7e3fb9add86b67db2e50"
+    },
+    {
+      "path": "StickerLauncher/documentation/previews/sticker-studio-page-management.png",
+      "size_bytes": 1585358,
+      "sha256": "5739156bf6a5932df3c8cf190b925c58ccfb8a2abcb17e08b14a1e14e605a2dd"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.10-ADVANCED-THEME-STYLING.md",
+      "size_bytes": 954,
+      "sha256": "916c3caf7dd6bed509a5411cef86f08d16ac7f389f096332af917f3e94053e89"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.10-ASSET-ISOLATION.md",
+      "size_bytes": 1203,
+      "sha256": "1b4c61c5441045d65aa2d06bbcc9c0e2d8047234cd286e1de34a4a90b52442e1"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.10-LIVE-THEME.md",
+      "size_bytes": 709,
+      "sha256": "d3d8c6d55021db4863e6c71f75b18d83bff9cb811df103f5b5556168cc0e6b9f"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.10-MINIWORLDS-HARDENING.md",
+      "size_bytes": 1761,
+      "sha256": "8ce27452963d227d63c1ae661bf71178c73fbdb2af32723ddd10545ac2662d64"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.10-THEME-CATALOG.md",
+      "size_bytes": 1413,
+      "sha256": "2ec5df2638e0b3e87a51b59523747dab7f81865e4667f3944f867d65c9924d49"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.10-THEME-EXPORT.md",
+      "size_bytes": 1046,
+      "sha256": "6c4d2054aa7e18ab8dafcfbca44d7c03dbc3ffc90a7d21b1d6f7d32142391c43"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.10-THEME-INSTALLATION.md",
+      "size_bytes": 1172,
+      "sha256": "f47735086b824c67a5d48bb896fa44fb7e45559f3a6e413910016ef20bfd0f35"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.10-THEME-LIFECYCLE-QA.md",
+      "size_bytes": 2412,
+      "sha256": "cd07e394481d52ca29c8f55fa2936a27fba8f2c3363d0ed039b938623ac488bd"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.10-THEME-LIFECYCLE.md",
+      "size_bytes": 1806,
+      "sha256": "07e652f2b68ce738930f4c7a727f79da4eabb8547f3b6c82123faeb9d0bd247d"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.10-THEME-PACKAGE.md",
+      "size_bytes": 1139,
+      "sha256": "4bf84fe7b697bd6a69fcba9a73d9008f645e4b1d7dad7cf86931b3eece492ce1"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.10-THEME-PREVIEW-EDITOR.md",
+      "size_bytes": 1027,
+      "sha256": "a17c87b8c4503dc0ea72fcf34abcab7cfa1e34814f14fabcc748e3f6875d61ba"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.10.md",
+      "size_bytes": 4620,
+      "sha256": "5124bb19c0733126e77ee55865fa65c48c8dbcc298c8967dd785cda5c920665c"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.11-FILESYSTEM-DATABASE-CONSISTENCY.md",
+      "size_bytes": 2280,
+      "sha256": "4ce532ef96a38e706ee0dacf38b417b0c7b7135897fea8fc6bdc42eeb646b2de"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.11-INTEGRATION-CHECKPOINT.md",
+      "size_bytes": 1835,
+      "sha256": "68575ebd96db6a2eaf0f6bc234ba418ec806db62f36163a39f28e2984b336656"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.11-WORKSPACE-THEME-REGRESSION.md",
+      "size_bytes": 1851,
+      "sha256": "6104043d002e8a7dc1662f8032a8419c2b6096662d8eab47f7aec694f81ff5c6"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.11-WORLD-THEME-SEPARATION.md",
+      "size_bytes": 1581,
+      "sha256": "5f2e0a858e75d287cf0c44ab23c05e89c4309173d17a3c749b317894e2394671"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.12-INTEGRATED-REPOSITORY-AUDIT.md",
+      "size_bytes": 2929,
+      "sha256": "7d26e33c4eedba48b22bf63c5d66d90eeb227361de7f85509a595ff49aa47757"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.6.md",
+      "size_bytes": 875,
+      "sha256": "f93be143214bfb0c9b2d12f5339fb8cfb4004c93b675180d6ec539e6516d6508"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.7.md",
+      "size_bytes": 1508,
+      "sha256": "6b524049a2ccbb4e5ae333910c354bfc7ad8cd45fa7adb4d0168c9fd9e3a1ee4"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.8.md",
+      "size_bytes": 2365,
+      "sha256": "39b6da4650bc5944c646bfeec0fe545818f16a244c74d0762109d1f39757347c"
+    },
+    {
+      "path": "StickerLauncher/documentation/testing/BATCH-0.9.md",
+      "size_bytes": 1917,
+      "sha256": "046781a061d532dd2214ac4904fcd37d82d329df02b79a65bbff216bcc267f5a"
+    },
+    {
+      "path": "StickerLauncher/engine/sticker/build.gradle.kts",
+      "size_bytes": 397,
+      "sha256": "88fdc8a2a16a6e62a7aa12d3af576b2f30377e02a0adc7c051a59355d8e154ec"
+    },
+    {
+      "path": "StickerLauncher/engine/sticker/src/main/java/com/stickerlauncher/engine/sticker/StickerDocument.kt",
+      "size_bytes": 2161,
+      "sha256": "ff97e5bfea1682c691a3c34b6c9075f5f197ba2ccb7d2f63c99d76c0db7e2082"
+    },
+    {
+      "path": "StickerLauncher/engine/sticker/src/main/java/com/stickerlauncher/engine/sticker/StickerHistory.kt",
+      "size_bytes": 922,
+      "sha256": "5c6764cce982803d895c7ee2fbf1ed34a591bec37231777e7c60b39d5e8ba413"
+    },
+    {
+      "path": "StickerLauncher/engine/sticker/src/test/java/com/stickerlauncher/engine/sticker/StickerGeometryTest.kt",
+      "size_bytes": 1194,
+      "sha256": "8ce0e3ffd9ba9bb7c9fd125b60d1000c58da70ec8937059c994ee060cb706228"
+    },
+    {
+      "path": "StickerLauncher/engine/sticker/src/test/java/com/stickerlauncher/engine/sticker/StickerHistoryTest.kt",
+      "size_bytes": 792,
+      "sha256": "e3d241515424e43293d08b2942889546151718277ad386314888ec6c18a75e72"
+    },
+    {
+      "path": "StickerLauncher/engine/theme/build.gradle.kts",
+      "size_bytes": 395,
+      "sha256": "c25e82c599c546f622c2fb99e942bc677aee0d4c956bde8b236028c8ce9672ba"
+    },
+    {
+      "path": "StickerLauncher/engine/theme/src/main/java/com/stickerlauncher/engine/theme/ThemeArchivePolicy.kt",
+      "size_bytes": 3781,
+      "sha256": "2e18e8ec3c1a73d38354f4b15d175899b56bea44dfc6477772d56d37620695d2"
+    },
+    {
+      "path": "StickerLauncher/engine/theme/src/main/java/com/stickerlauncher/engine/theme/ThemeInstallationEngine.kt",
+      "size_bytes": 5139,
+      "sha256": "9179f82efeb19bcfd2e12cc48bf6d77f6853e48fe68414cc1a17e511eec443ce"
+    },
+    {
+      "path": "StickerLauncher/engine/theme/src/main/java/com/stickerlauncher/engine/theme/ThemePackageContract.kt",
+      "size_bytes": 1711,
+      "sha256": "09d5632662e53347233d50192d8f71f48df1f23f243c404f6c7a961a106a0b8f"
+    },
+    {
+      "path": "StickerLauncher/engine/theme/src/main/java/com/stickerlauncher/engine/theme/ThemePackageImporter.kt",
+      "size_bytes": 5852,
+      "sha256": "faba5f416fe89041c39eec144452fa0509c797f8fd386af86ae87a1029bc656a"
+    },
+    {
+      "path": "StickerLauncher/engine/theme/src/main/java/com/stickerlauncher/engine/theme/ThemePackageWriter.kt",
+      "size_bytes": 5483,
+      "sha256": "aa802e095d42a0b09ec518aea878cffdcd9d063aacde8f870dbfb0dd503aa7a0"
+    },
+    {
+      "path": "StickerLauncher/engine/theme/src/main/java/com/stickerlauncher/engine/theme/ThemeStyleKeyReader.kt",
+      "size_bytes": 565,
+      "sha256": "2f7fad8e5df3eb1f4f2d38be88e298f2e33ce852deb76d80f9b93c3d46b4f8fd"
+    },
+    {
+      "path": "StickerLauncher/engine/theme/src/test/java/com/stickerlauncher/engine/theme/ThemeArchivePolicyTest.kt",
+      "size_bytes": 2270,
+      "sha256": "712f3339b5233dbc3b19bc3278423db08ccdddd5bcb10fa44db793e07430ad10"
+    },
+    {
+      "path": "StickerLauncher/engine/theme/src/test/java/com/stickerlauncher/engine/theme/ThemeInstallationEngineTest.kt",
+      "size_bytes": 1709,
+      "sha256": "ae9a7e8de172e3bd4d8e7001b4fe16a807e095fc737ebca01b5d982707101477"
+    },
+    {
+      "path": "StickerLauncher/engine/theme/src/test/java/com/stickerlauncher/engine/theme/ThemePackageContractTest.kt",
+      "size_bytes": 2837,
+      "sha256": "1b42377c4db75dd23a68e723a39648ed94fb3ebc5dc7e7ae211e3ac618e9ec94"
+    },
+    {
+      "path": "StickerLauncher/engine/theme/src/test/java/com/stickerlauncher/engine/theme/ThemePackageImporterTest.kt",
+      "size_bytes": 2552,
+      "sha256": "9467a23cb5237a241f8a00db18a1cebae5d185485ecd985c110132b25793ccbd"
+    },
+    {
+      "path": "StickerLauncher/engine/theme/src/test/java/com/stickerlauncher/engine/theme/ThemeStyleKeyReaderTest.kt",
+      "size_bytes": 564,
+      "sha256": "a489eed7493b5dc707deb3be96511b29657fc634a1ef2f6cafbe8ad9e3fd62be"
+    },
+    {
+      "path": "StickerLauncher/feature/appdrawer/build.gradle.kts",
+      "size_bytes": 695,
+      "sha256": "a7e2b44f9f568004cc29a54de298af6580c952fd7098feaaa57f52bed73f75c6"
+    },
+    {
+      "path": "StickerLauncher/feature/appdrawer/src/main/java/com/stickerlauncher/feature/appdrawer/AppCatalog.kt",
+      "size_bytes": 1382,
+      "sha256": "dac0a6507bb5c2e392436f6b222aea88e716bd029af82247b04ba5a28fec25b5"
+    },
+    {
+      "path": "StickerLauncher/feature/appdrawer/src/main/java/com/stickerlauncher/feature/appdrawer/AppDrawerPreferences.kt",
+      "size_bytes": 4735,
+      "sha256": "70efd81eabf3647079d60fbd25dc26ae01912eb3f3d3564c59960cb137a8bb3c"
+    },
+    {
+      "path": "StickerLauncher/feature/appdrawer/src/main/java/com/stickerlauncher/feature/appdrawer/AppDrawerRoute.kt",
+      "size_bytes": 17027,
+      "sha256": "7f608d470a6644282240ae4f692c859f6346b2c606fd3e86bdffe222860bebcc"
+    },
+    {
+      "path": "StickerLauncher/feature/appdrawer/src/main/java/com/stickerlauncher/feature/appdrawer/LauncherApp.kt",
+      "size_bytes": 522,
+      "sha256": "8db6a7c1b2021bb4c32d7526a7c0a4f4ec01176ea309496b386826225d2c3009"
+    },
+    {
+      "path": "StickerLauncher/feature/appdrawer/src/main/java/com/stickerlauncher/feature/appdrawer/LauncherAppRepository.kt",
+      "size_bytes": 2336,
+      "sha256": "8caa27ea7515342821e71d1c5e499ae2da549fcc602e020874499b4d861d88db"
+    },
+    {
+      "path": "StickerLauncher/feature/appdrawer/src/test/java/com/stickerlauncher/feature/appdrawer/AppCatalogTest.kt",
+      "size_bytes": 2221,
+      "sha256": "214af872530df12c61f432689cc9cf14600c0200edb43a1bfccba66313eafc6e"
+    },
+    {
+      "path": "StickerLauncher/feature/appdrawer/src/test/java/com/stickerlauncher/feature/appdrawer/AppDrawerLayoutStyleTest.kt",
+      "size_bytes": 547,
+      "sha256": "d8af6d045a4e90a1e93a83ceb3c6815f132f739ad0e0a8b2f665bafddb9982a3"
+    },
+    {
+      "path": "StickerLauncher/feature/editor/build.gradle.kts",
+      "size_bytes": 881,
+      "sha256": "f3febafa37b9bc64bb070c2b0ab3341979b79a285d9c43a58c783ca34e530be7"
+    },
+    {
+      "path": "StickerLauncher/feature/editor/src/main/java/com/stickerlauncher/feature/editor/CanvasPalette.kt",
+      "size_bytes": 1308,
+      "sha256": "1d08b9b9aab1ce38a09a8de3875acf735d4904d715fe1d3199f364aa8e1c8854"
+    },
+    {
+      "path": "StickerLauncher/feature/editor/src/main/java/com/stickerlauncher/feature/editor/ManagedAssetPathPolicy.kt",
+      "size_bytes": 488,
+      "sha256": "a6b2f02b98431ef44748a431537d600fde270902e600883375bfc2051336b325"
+    },
+    {
+      "path": "StickerLauncher/feature/editor/src/main/java/com/stickerlauncher/feature/editor/StickerAssetStore.kt",
+      "size_bytes": 3020,
+      "sha256": "4684e2944a3ce7a9c0ab51fdf7f0dae02fadcc2d70d9a8071dcf279ef9d4960f"
+    },
+    {
+      "path": "StickerLauncher/feature/editor/src/main/java/com/stickerlauncher/feature/editor/StickerBitmapCache.kt",
+      "size_bytes": 907,
+      "sha256": "8f450a8375d2faa07531fb8dc2c847a1b67f9a23fac883619e0bd3d93243b93f"
+    },
+    {
+      "path": "StickerLauncher/feature/editor/src/main/java/com/stickerlauncher/feature/editor/StickerEditorRoute.kt",
+      "size_bytes": 29253,
+      "sha256": "c0b7afd5399d4cc0f22e5a3e7d5d3f3f652e21b84b1e6bacf1927f195fb62a97"
+    },
+    {
+      "path": "StickerLauncher/feature/editor/src/main/java/com/stickerlauncher/feature/editor/StickerWorkspaceRepository.kt",
+      "size_bytes": 12131,
+      "sha256": "b7a6002b6cf7e63373c713da40cb8e9a2238812e9ec49bcfd89269ef0cb61522"
+    },
+    {
+      "path": "StickerLauncher/feature/editor/src/test/java/com/stickerlauncher/feature/editor/CanvasPaletteTest.kt",
+      "size_bytes": 918,
+      "sha256": "59df4adde2817c5c437067deeffc44279e51b38f841dec00950c0bb8cfee0c8d"
+    },
+    {
+      "path": "StickerLauncher/feature/editor/src/test/java/com/stickerlauncher/feature/editor/ManagedAssetPathPolicyTest.kt",
+      "size_bytes": 1445,
+      "sha256": "ffc7f9d3b07ede6c52d6f3286e7fa0729973f954a0355d9d54b82bc6307aea9d"
+    },
+    {
+      "path": "StickerLauncher/feature/home/build.gradle.kts",
+      "size_bytes": 597,
+      "sha256": "2d889f1640e7affd641e4d04457e10c286cecc053a67bf6fb6df53f516420b3d"
+    },
+    {
+      "path": "StickerLauncher/feature/home/src/main/java/com/stickerlauncher/feature/home/HomeRoute.kt",
+      "size_bytes": 7110,
+      "sha256": "6b2023c408670d9bdab709087e8faba297e107c1d1f22e7d53c12021e216d88e"
+    },
+    {
+      "path": "StickerLauncher/feature/home/src/main/java/com/stickerlauncher/feature/home/WorkspaceMode.kt",
+      "size_bytes": 309,
+      "sha256": "7f3a8efaafe5f3de51d7add67801615d08033601e2e503991c178fb964b67434"
+    },
+    {
+      "path": "StickerLauncher/feature/home/src/test/java/com/stickerlauncher/feature/home/WorkspaceInteractionPolicyTest.kt",
+      "size_bytes": 471,
+      "sha256": "7a4eed2878fe1ba8746051b141e7a6018adbcd49bfb1779e1091192c04112b77"
+    },
+    {
+      "path": "StickerLauncher/feature/worlds/build.gradle.kts",
+      "size_bytes": 456,
+      "sha256": "2217f5116af8cacc3b9748ef48e5019f16479719f2497d80cc4885cafd3be618"
+    },
+    {
+      "path": "StickerLauncher/feature/worlds/src/main/java/com/stickerlauncher/feature/worlds/MiniWorld.kt",
+      "size_bytes": 433,
+      "sha256": "7b91d0ea33e1f18987f221eb693865f19226bb4690f01a417dbb81049492fc15"
+    },
+    {
+      "path": "StickerLauncher/feature/worlds/src/main/java/com/stickerlauncher/feature/worlds/MiniWorldRepository.kt",
+      "size_bytes": 11666,
+      "sha256": "ad6edc98953e506828bd43a62535f28da4fbb820c44b198b538d49f880be7391"
+    },
+    {
+      "path": "StickerLauncher/feature/worlds/src/main/java/com/stickerlauncher/feature/worlds/WorldThemeIntegrationPolicy.kt",
+      "size_bytes": 1248,
+      "sha256": "94e07c35c5349cd0e2c74b2abf2a835486ddd05f2dac918e32b9b17e79b28490"
+    },
+    {
+      "path": "StickerLauncher/feature/worlds/src/test/java/com/stickerlauncher/feature/worlds/MiniWorldStyleTest.kt",
+      "size_bytes": 596,
+      "sha256": "9f6989bc25ec152ec71d5a7b7900d975bbda963af547f1aa5ce69cd577f5e873"
+    },
+    {
+      "path": "StickerLauncher/feature/worlds/src/test/java/com/stickerlauncher/feature/worlds/WorldThemeIntegrationPolicyTest.kt",
+      "size_bytes": 2518,
+      "sha256": "97264a567f098bdfd50780a99edd45004c9232dac7e9d21667ccf125f6d83749"
+    },
+    {
+      "path": "StickerLauncher/gradle/libs.versions.toml",
+      "size_bytes": 1818,
+      "sha256": "51d0c6305f73d385be4e51bfbea27d4b4e8ac3e1f0fe898b74f5d0d7a68b249d"
+    },
+    {
+      "path": "StickerLauncher/gradle/wrapper/gradle-wrapper.properties",
+      "size_bytes": 252,
+      "sha256": "10af740d6d50f4c4294ae3e3c2e593dbf9b5a03bf25ed0a955155ade7a1bc387"
+    },
+    {
+      "path": "StickerLauncher/gradle.properties",
+      "size_bytes": 185,
+      "sha256": "44b2d7d8a4eb31101108ac8cd37065d1dea0ced8b166cdd7753025c8f962fad2"
+    },
+    {
+      "path": "StickerLauncher/quality/batch-0.10/SourceIntegrityCheck.py",
+      "size_bytes": 6410,
+      "sha256": "5068d3eb25de6e3400f76684100293fde78cf11e97db2e1199d59995e3c8f8b8"
+    },
+    {
+      "path": "StickerLauncher/quality/batch-0.10/ThemeLibrarySourceCheck.py",
+      "size_bytes": 2203,
+      "sha256": "3dc160e70eb472d66931e3719a6b917ac501fad7d2f314c43d167b70edc2d3e2"
+    },
+    {
+      "path": "StickerLauncher/quality/batch-0.11/FilesystemDatabaseConsistencyCheck.py",
+      "size_bytes": 2129,
+      "sha256": "f2114e2d5261addaab872ff749f60df04bdb9d8f4d604c2d81900c8e8a086956"
+    },
+    {
+      "path": "StickerLauncher/quality/batch-0.11/ThemeTransferIntegrationCheck.py",
+      "size_bytes": 1691,
+      "sha256": "0d5fe0f0212e885e65cde67405b8f5bac5594150a1627e9f03792622707b9e1c"
+    },
+    {
+      "path": "StickerLauncher/quality/batch-0.11/WorldThemeRegressionCheck.py",
+      "size_bytes": 1764,
+      "sha256": "27ba3a89c1769a5f580c3c5c03709bd9be2116a5354424bbda710128406ce814"
+    },
+    {
+      "path": "StickerLauncher/quality/batch-0.11/WorldThemeSeparationCheck.py",
+      "size_bytes": 1583,
+      "sha256": "a2b3b905fd4698b1a83c01bc5406d7e231be8c423eeb6583654cea76eb00a409"
+    },
+    {
+      "path": "StickerLauncher/quality/batch-0.9/AssetPathPolicyCheck.kt",
+      "size_bytes": 857,
+      "sha256": "6713dfe10d2ea90de4e0104e03f3bfb88f19ea2d6c1442f1b6e9eecef266eb30"
+    },
+    {
+      "path": "StickerLauncher/settings.gradle.kts",
+      "size_bytes": 556,
+      "sha256": "815bb32fb155b5985ee0c696264489d30d863873436fbcffbac2c2fa5cc0e20c"
+    }
+  ],
+  "important_status": "Batch 0.12 is WIP. 93/93 static source-contract checks were recorded; full Android Gradle build, JUnit, Room runtime/migration, SAF round-trip, emulator and physical-device validation remain unverified."
+}
