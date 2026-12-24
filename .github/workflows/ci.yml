@@ -41,6 +41,22 @@ jobs:
           "$SDKM" "platforms;android-37.1" "build-tools;36.0.0" 2>&1 | tee reports/sdk.log
           test -d "$ANDROID_HOME/platforms/android-37.1"
 
+      - name: Restore signing key
+        id: signing
+        shell: bash
+        env:
+          KEY_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          KEY_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          if [ -n "$KEY_BASE64" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$KEY_BASE64" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/signing.p12"
+            echo "SIGNING_KEYSTORE_PATH=$RUNNER_TEMP/signing.p12" >> "$GITHUB_ENV"
+            echo "mode=fixed" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Signing secrets are missing; the APK will use a temporary debug key."
+            echo "mode=temporary" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Static source checks
         id: static
         continue-on-error: true
@@ -64,6 +80,8 @@ jobs:
         id: apk
         continue-on-error: true
         shell: bash
+        env:
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: gradle :app:assembleDebug --stacktrace 2>&1 | tee reports/build.log
 
       - name: Android lint
@@ -88,6 +106,12 @@ jobs:
             echo "| Unit tests | ${{ steps.tests.outcome }} |"
             echo "| Debug APK | ${{ steps.apk.outcome }} |"
             echo "| Lint | ${{ steps.lint.outcome }} |"
+            echo
+            echo "Signing key: ${{ steps.signing.outputs.mode }}"
+            APK=app/build/outputs/apk/debug/app-debug.apk
+            if [ -f "$APK" ]; then
+              "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$APK" | grep -i 'SHA-256' || true
+            fi
             echo
             echo "## Errors"
             echo '```'

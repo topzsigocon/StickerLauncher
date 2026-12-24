@@ -73,5 +73,6 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/ci.yml
+    secrets: inherit
     with:
       ref: ${{ needs.unpack.outputs.sha }}
