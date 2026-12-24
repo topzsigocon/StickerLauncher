@@ -1,0 +1,60 @@
+name: Cleanup misplaced sources
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Remove stray duplicate Kotlin files
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          correct, misplaced = set(), []
+          for f in Path(".").rglob("*.kt"):
+              m = re.search(r"^(.*/src/[^/]+/(?:java|kotlin))/(.*)$", f.as_posix())
+              pkg = re.search(r"^package\s+([\w.]+)", f.read_text(errors="replace"), re.M)
+              if not m or not pkg:
+                  continue
+              key = (m[1], pkg[1].replace(".", "/") + "/" + f.name)
+              if m[2] == key[1]:
+                  correct.add(key)
+              else:
+                  misplaced.append((key, f))
+
+          for key, f in misplaced:
+              if key in correct:
+                  print(f"REMOVED duplicate: '{f}'")
+                  f.unlink()
+              else:
+                  print(f"KEPT (no correct copy, check manually): '{f}'")
+          print(f"{len(misplaced)} misplaced file(s) found")
+          PY
+
+      - name: Commit
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Remove stray duplicate sources"
+          git push
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: cleanup
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ needs.cleanup.outputs.sha }}
