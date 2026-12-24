@@ -1,0 +1,77 @@
+name: Unpack and Build
+
+# Upload one project ZIP to the repository root. It is unpacked, committed, then built.
+on:
+  push:
+    branches: [main, master]
+    paths: ['*.zip']
+  workflow_dispatch:
+
+concurrency:
+  group: unpack-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Safely unpack ZIP
+        run: |
+          python3 - <<'PY'
+          import glob, stat, sys, zipfile
+          from pathlib import Path, PurePosixPath
+
+          zips = glob.glob("*.zip")
+          if len(zips) != 1:
+              sys.exit(f"Expected exactly one ZIP in the repository root, found: {zips}")
+          root = Path.cwd().resolve()
+          with zipfile.ZipFile(zips[0]) as z:
+              files = [i for i in z.infolist() if not i.is_dir()]
+              if len(files) > 5000 or sum(i.file_size for i in files) > 200 * 1024 * 1024:
+                  sys.exit("ZIP is too large")
+              paths = [PurePosixPath(i.filename) for i in files]
+              # Strip a single wrapping folder such as StickerLauncher/
+              tops = {p.parts[0] for p in paths}
+              strip = 1 if len(tops) == 1 and all(len(p.parts) > 1 for p in paths) else 0
+              for info, path in zip(files, paths):
+                  if path.is_absolute() or ".." in path.parts or "\\" in info.filename:
+                      sys.exit(f"Unsafe path: {info.filename}")
+                  if stat.S_ISLNK(info.external_attr >> 16):
+                      sys.exit(f"Symlink not allowed: {info.filename}")
+                  parts = path.parts[strip:]
+                  # The Actions token cannot push workflow changes; .git is never touched.
+                  if parts[0] in (".git", ".github"):
+                      print(f"Skipped: {info.filename}")
+                      continue
+                  target = root.joinpath(*parts)
+                  if not target.resolve().is_relative_to(root):
+                      sys.exit(f"Unsafe destination: {info.filename}")
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(z.read(info))
+          Path(zips[0]).unlink()
+          PY
+
+      - name: Commit unpacked files
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Unpack project ZIP"
+          git push
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: unpack
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ needs.unpack.outputs.sha }}

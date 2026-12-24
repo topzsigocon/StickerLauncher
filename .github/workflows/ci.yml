@@ -1,1 +1,120 @@
+name: CI
 
+on:
+  push:
+    branches: [main, master]
+    paths-ignore: ['*.zip', '**.md']
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '9.6.0'
+
+      - name: Install Android SDK packages
+        run: |
+          mkdir -p reports
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-37.1" "build-tools;36.0.0" 2>&1 | tee reports/sdk.log
+          test -d "$ANDROID_HOME/platforms/android-37.1"
+
+      - name: Static source checks
+        id: static
+        continue-on-error: true
+        run: |
+          status=0
+          for check in quality/*/*.py; do
+            echo "== $check"
+            python3 "$check" || status=1
+          done 2>&1 | tee reports/static-checks.log
+          if grep -qE '^FAIL|Traceback' reports/static-checks.log; then status=1; fi
+          exit $status
+        shell: bash
+
+      - name: Unit tests
+        id: tests
+        continue-on-error: true
+        shell: bash
+        run: gradle testDebugUnitTest --continue --stacktrace 2>&1 | tee reports/unit-tests.log
+
+      - name: Build debug APK
+        id: apk
+        continue-on-error: true
+        shell: bash
+        run: gradle :app:assembleDebug --stacktrace 2>&1 | tee reports/build.log
+
+      - name: Android lint
+        id: lint
+        continue-on-error: true
+        shell: bash
+        run: gradle lintDebug --continue 2>&1 | tee reports/lint.log
+
+      - name: Collect report
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "# CI report"
+            echo
+            echo "- Commit: ${{ inputs.ref || github.sha }}"
+            echo "- Run: ${{ github.run_number }}"
+            echo
+            echo "| Check | Result |"
+            echo "|---|---|"
+            echo "| Static source checks | ${{ steps.static.outcome }} |"
+            echo "| Unit tests | ${{ steps.tests.outcome }} |"
+            echo "| Debug APK | ${{ steps.apk.outcome }} |"
+            echo "| Lint | ${{ steps.lint.outcome }} |"
+            echo
+            echo "## Errors"
+            echo '```'
+            grep -hE '^e: |^FAIL|FAILED$|What went wrong' -A2 reports/*.log | head -150 || true
+            echo '```'
+          } > reports/SUMMARY.md
+          cat reports/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
+          find . -path '*/build/reports/*' -type f -not -path './reports/*' -exec cp --parents {} reports/ \;
+          find . -path '*/build/test-results/*' -name '*.xml' -not -path './reports/*' -exec cp --parents {} reports/ \;
+          if [ -d core/database/schemas ]; then cp -r core/database/schemas reports/room-schemas; fi
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: ci-report-${{ github.run_number }}
+          path: reports/
+          if-no-files-found: warn
+
+      - name: Upload debug APK
+        if: steps.apk.outcome == 'success'
+        uses: actions/upload-artifact@v6
+        with:
+          name: StickerLauncher-debug-${{ github.run_number }}
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Fail if a required check failed
+        if: steps.static.outcome != 'success' || steps.tests.outcome != 'success' || steps.apk.outcome != 'success'
+        run: exit 1
