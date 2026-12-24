@@ -5,7 +5,9 @@ plugins {
 
 android {
     namespace = "com.stickerlauncher.feature.home"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     defaultConfig { minSdk = 29 }
     buildFeatures { compose = true }
     compileOptions {
@@ -17,6 +19,7 @@ android {
 dependencies {
     implementation(project(":core:designsystem"))
     implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.material3)
 }
 

@@ -119,3 +119,12 @@
 - Added reference-aware cleanup of asset rows left unreferenced after Mini World/page cascade deletion, followed by orphan asset-file pruning.
 - Startup now waits for theme and asset reconciliation before resolving the active application theme.
 - Added a static consistency source check and documented crash-recovery boundaries; full Room/Android process-death tests remain pending.
+
+## Batch 0.12.1 — Build fixes and CI (not yet verified by a build)
+- Removed the Compose compiler plugin from the two non-Compose engine modules.
+- Raised compileSdk to 37.1 and pinned built-in Kotlin to 2.5.0.
+- Exposed Room from core:database; added missing Compose foundation dependencies.
+- Fixed a suspend function reference and two missing imports.
+- Stopped recycling evicted bitmaps that may still be drawn.
+- Corrected two failing unit tests and replaced deprecated createTempDir.
+- Added GitHub Actions workflows: CI with report artifact, and ZIP unpack and build.

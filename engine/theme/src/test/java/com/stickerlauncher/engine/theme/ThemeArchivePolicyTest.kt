@@ -32,10 +32,11 @@ class ThemeArchivePolicyTest {
     }
 
     @Test fun rejectsDuplicateArchiveEntryNames() {
-        val result = inspectArchive(
-            "manifest.json" to byteArrayOf(1),
-            "manifest.json" to byteArrayOf(2)
-        )
+        // ZipOutputStream refuses duplicate names, so write two names and patch the second one.
+        val bytes = archiveBytes("dup-a.txt" to byteArrayOf(1), "dup-b.txt" to byteArrayOf(2))
+        val patched = String(bytes, Charsets.ISO_8859_1).replace("dup-b.txt", "dup-a.txt")
+            .toByteArray(Charsets.ISO_8859_1)
+        val result = ThemeArchivePolicy.inspect(ByteArrayInputStream(patched))
         assertTrue(result is ThemeArchiveInspection.Rejected)
     }
 
@@ -44,7 +45,10 @@ class ThemeArchivePolicyTest {
         assertTrue(result is ThemeArchiveInspection.Rejected)
     }
 
-    private fun inspectArchive(vararg entries: Pair<String, ByteArray>): ThemeArchiveInspection {
+    private fun inspectArchive(vararg entries: Pair<String, ByteArray>): ThemeArchiveInspection =
+        ThemeArchivePolicy.inspect(ByteArrayInputStream(archiveBytes(*entries)))
+
+    private fun archiveBytes(vararg entries: Pair<String, ByteArray>): ByteArray {
         val bytes = ByteArrayOutputStream()
         ZipOutputStream(bytes).use { zip ->
             entries.forEach { (name, content) ->
@@ -53,6 +57,6 @@ class ThemeArchivePolicyTest {
                 zip.closeEntry()
             }
         }
-        return ThemeArchivePolicy.inspect(ByteArrayInputStream(bytes.toByteArray()))
+        return bytes.toByteArray()
     }
 }

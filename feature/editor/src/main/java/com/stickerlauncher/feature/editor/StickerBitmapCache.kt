@@ -8,10 +8,6 @@ class StickerBitmapCache(maxMemoryKb: Int = (Runtime.getRuntime().maxMemory() / 
     private val cache = object : LruCache<String, Bitmap>(maxMemoryKb.coerceAtLeast(1024)) {
         override fun sizeOf(key: String, value: Bitmap): Int =
             (value.allocationByteCount / 1024).coerceAtLeast(1)
-
-        override fun entryRemoved(evicted: Boolean, key: String, oldValue: Bitmap, newValue: Bitmap?) {
-            if (evicted && oldValue !== newValue && !oldValue.isRecycled) oldValue.recycle()
-        }
     }
 
     operator fun get(assetId: String): Bitmap? = cache.get(assetId)

@@ -84,7 +84,7 @@ class StickerWorkspaceRepository(context: Context) {
             val pages = workspaceDao.getPagesForWorkspace(workspaceId)
             val now = System.currentTimeMillis()
             WorkspacePageEntity("page-${UUID.randomUUID()}", workspaceId, pages.size, cleanName, now, now)
-                .also(workspaceDao::upsertPage)
+                .also { workspaceDao.upsertPage(it) }
         }
     }
 

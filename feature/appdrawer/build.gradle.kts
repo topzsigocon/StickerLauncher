@@ -5,7 +5,9 @@ plugins {
 
 android {
     namespace = "com.stickerlauncher.feature.appdrawer"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     defaultConfig { minSdk = 29 }
     buildFeatures { compose = true }
     compileOptions {

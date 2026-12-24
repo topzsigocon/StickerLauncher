@@ -19,8 +19,8 @@ class StickerHistoryTest {
     @Test fun historyRespectsCapacity() {
         val history = StickerHistory(0, capacity = 3)
         history.commit(1); history.commit(2); history.commit(3); history.commit(4)
-        assertEquals(4, history.undo())
         assertEquals(3, history.undo())
+        assertEquals(2, history.undo())
         assertFalse(history.canUndo)
     }
 }

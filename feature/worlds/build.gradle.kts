@@ -4,7 +4,9 @@ plugins {
 
 android {
     namespace = "com.stickerlauncher.feature.worlds"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     defaultConfig { minSdk = 29 }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
