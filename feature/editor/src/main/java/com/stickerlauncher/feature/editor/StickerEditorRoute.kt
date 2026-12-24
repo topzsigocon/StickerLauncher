@@ -42,7 +42,11 @@ import com.stickerlauncher.core.database.WorkspacePageEntity
 import com.stickerlauncher.feature.worlds.WorldThemeIntegrationPolicy
 
 @Composable
-fun StickerEditorRoute(onBack: () -> Unit = {}) {
+fun StickerEditorRoute(
+    onBack: () -> Unit = {},
+    openImagePicker: Boolean = false,
+    onImagePickerOpened: () -> Unit = {}
+) {
     val context = LocalContext.current
     val assetStore = remember { StickerAssetStore(context) }
     val workspaceRepository = remember { StickerWorkspaceRepository(context) }
@@ -154,6 +158,14 @@ fun StickerEditorRoute(onBack: () -> Unit = {}) {
                 commitHistory(next)
                 status = "Image imported. Saving workspace…"
             }.onFailure { status = it.message ?: "Image import failed." }
+        }
+    }
+
+    // Home's "Add Sticker": wait for the page to load so the image lands on it.
+    LaunchedEffect(openImagePicker, workspaceLoaded) {
+        if (openImagePicker && workspaceLoaded) {
+            onImagePickerOpened()
+            imagePicker.launch("image/*")
         }
     }
 

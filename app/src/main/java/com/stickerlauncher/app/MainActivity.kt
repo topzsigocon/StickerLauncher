@@ -1,5 +1,6 @@
 package com.stickerlauncher.app
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -23,14 +24,41 @@ import com.stickerlauncher.feature.worlds.WorldThemeIntegrationPolicy
 import java.io.File
 
 class MainActivity : ComponentActivity() {
+    private lateinit var widgets: WidgetController
+
+    override fun onStart() {
+        super.onStart()
+        runCatching { widgets.host.startListening() }
+    }
+
+    override fun onStop() {
+        runCatching { widgets.host.stopListening() }
+        super.onStop()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putInt("pendingWidgetId", widgets.pendingId)
+        super.onSaveInstanceState(outState)
+    }
+
+    @Deprecated("AppWidgetHost configuration still reports through this callback")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        widgets.onResult(requestCode, resultCode)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        widgets = WidgetController(this)
+        savedInstanceState?.let { widgets.pendingId = it.getInt("pendingWidgetId", widgets.pendingId) }
         setContent {
             var activeStyleKey by remember { mutableStateOf("sticker_cards") }
             var showAppDrawer by rememberSaveable { mutableStateOf(false) }
             var showStickerEditor by rememberSaveable { mutableStateOf(false) }
             var showWorlds by rememberSaveable { mutableStateOf(false) }
             var showThemes by rememberSaveable { mutableStateOf(false) }
+            var showWidgets by rememberSaveable { mutableStateOf(false) }
+            var addStickerRequested by rememberSaveable { mutableStateOf(false) }
             var startupReconciled by remember { mutableStateOf(false) }
             val database = remember { StickerLauncherDatabase.getInstance(applicationContext) }
             LaunchedEffect(Unit) {
@@ -58,12 +86,18 @@ class MainActivity : ComponentActivity() {
                 }
             }
             StickerLauncherTheme(styleKey = activeStyleKey) {
-                if (showThemes) {
+                if (showWidgets) {
+                    WidgetsScreen(controller = widgets, onBack = { showWidgets = false })
+                } else if (showThemes) {
                     ThemeLibraryScreen(database = database, filesDirectory = applicationContext.filesDir, onBack = { showThemes = false })
                 } else if (showWorlds) {
                     MiniWorldsScreen(database = database, onBack = { showWorlds = false })
                 } else if (showStickerEditor) {
-                    StickerEditorRoute(onBack = { showStickerEditor = false })
+                    StickerEditorRoute(
+                        onBack = { showStickerEditor = false; addStickerRequested = false },
+                        openImagePicker = addStickerRequested,
+                        onImagePickerOpened = { addStickerRequested = false }
+                    )
                 } else if (showAppDrawer) {
                     AppDrawerRoute(
                         onBack = { showAppDrawer = false },
@@ -76,7 +110,9 @@ class MainActivity : ComponentActivity() {
                         onOpenAppDrawer = { showAppDrawer = true },
                         onOpenEditor = { showStickerEditor = true },
                         onOpenWorlds = { showWorlds = true },
-                        onOpenThemes = { showThemes = true }
+                        onOpenThemes = { showThemes = true },
+                        onAddSticker = { addStickerRequested = true; showStickerEditor = true },
+                        onOpenWidgets = { showWidgets = true }
                     )
                 }
             }

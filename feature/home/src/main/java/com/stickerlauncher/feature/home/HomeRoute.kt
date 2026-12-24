@@ -32,7 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun HomeRoute(onOpenAppDrawer: () -> Unit = {}, onOpenEditor: () -> Unit = {}, onOpenWorlds: () -> Unit = {}, onOpenThemes: () -> Unit = {}) {
+fun HomeRoute(onOpenAppDrawer: () -> Unit = {}, onOpenEditor: () -> Unit = {}, onOpenWorlds: () -> Unit = {}, onOpenThemes: () -> Unit = {}, onAddSticker: () -> Unit = {}, onOpenWidgets: () -> Unit = {}) {
     var mode by rememberSaveable { mutableStateOf(WorkspaceMode.LOCK) }
 
     Surface(
@@ -104,8 +104,8 @@ fun HomeRoute(onOpenAppDrawer: () -> Unit = {}, onOpenEditor: () -> Unit = {}, o
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                QuickAction("Add Sticker", Modifier.weight(1f))
-                QuickAction("Widgets", Modifier.weight(1f))
+                QuickAction("Add Sticker", onAddSticker, Modifier.weight(1f))
+                QuickAction("Widgets", onOpenWidgets, Modifier.weight(1f))
                 androidx.compose.material3.OutlinedButton(onClick = onOpenThemes, modifier = Modifier.weight(1f)) { Text("Themes") }
             }
             OutlinedButton(onClick = onOpenWorlds, modifier = Modifier.fillMaxWidth()) {
@@ -137,8 +137,8 @@ private fun StickerTile(label: String, glyph: String, modifier: Modifier = Modif
 }
 
 @Composable
-private fun QuickAction(label: String, modifier: Modifier = Modifier) {
-    Surface(modifier = modifier, shape = RoundedCornerShape(16.dp), color = Color.White, shadowElevation = 1.dp) {
+private fun QuickAction(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(onClick = onClick, modifier = modifier = modifier, shape = RoundedCornerShape(16.dp), color = Color.White, shadowElevation = 1.dp) {
         Box(Modifier.padding(vertical = 14.dp), contentAlignment = Alignment.Center) {
             Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Medium)
         }

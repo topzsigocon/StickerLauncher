@@ -135,3 +135,7 @@
 
 ## Batch 0.12.3 — Sticker gestures
 - Fixed double movement, one Undo step per gesture, and stale Undo/Redo buttons.
+
+## Batch 0.13 (part 1) — Home actions
+- Home "Add Sticker" opens Sticker Studio and the image picker.
+- Added a Widgets screen: add, show and remove app widgets.
