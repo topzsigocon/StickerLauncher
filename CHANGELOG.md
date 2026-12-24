@@ -132,3 +132,6 @@
 ## Batch 0.12.2 — App icon and fixed signing
 - Added the adaptive launcher icon.
 - Added optional fixed signing from GitHub Actions secrets.
+
+## Batch 0.12.3 — Sticker gestures
+- Fixed double movement, one Undo step per gesture, and stale Undo/Redo buttons.

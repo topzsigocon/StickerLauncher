@@ -4,8 +4,11 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateRotation
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -28,6 +31,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import android.graphics.BitmapFactory
@@ -61,12 +65,15 @@ fun StickerEditorRoute(onBack: () -> Unit = {}) {
     var zoom by remember { mutableFloatStateOf(1f) }
     var status by remember { mutableStateOf("Select and drag a sticker to arrange your canvas.") }
 
-    var activeHandle by remember { mutableStateOf("move") }
+    var historyRevision by remember { mutableIntStateOf(0) }
     val selected = stickers.firstOrNull { it.id == selectedId }
     var history by remember { mutableStateOf(StickerHistory<List<StickerDocument>>(emptyList())) }
     val pageHistories = remember { mutableMapOf<String, StickerHistory<List<StickerDocument>>>() }
-    val latestStickers by rememberUpdatedState(stickers)
-    val latestHistory by rememberUpdatedState(history)
+
+    fun commitHistory(value: List<StickerDocument>) {
+        history.commit(value)
+        historyRevision++
+    }
 
     suspend fun applySnapshot(snapshot: WorkspaceSnapshot) {
         workspaceName = snapshot.workspaceName
@@ -144,7 +151,7 @@ fun StickerEditorRoute(onBack: () -> Unit = {}) {
                 )
                 stickers = next
                 selectedId = asset.id
-                history.commit(next)
+                commitHistory(next)
                 status = "Image imported. Saving workspace…"
             }.onFailure { status = it.message ?: "Image import failed." }
         }
@@ -158,8 +165,8 @@ fun StickerEditorRoute(onBack: () -> Unit = {}) {
                 Text("Sticker Studio", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text("$workspaceName · $pageName", style = MaterialTheme.typography.labelMedium, color = palette.label)
             }
-            TextButton(onClick = { stickers = history.undo(); selectedId = stickers.lastOrNull()?.id ?: "" }, enabled = history.canUndo) { Text("Undo") }
-            TextButton(onClick = { stickers = history.redo(); selectedId = stickers.lastOrNull()?.id ?: "" }, enabled = history.canRedo) { Text("Redo") }
+            TextButton(onClick = { stickers = history.undo(); historyRevision++; selectedId = stickers.lastOrNull()?.id ?: "" }, enabled = remember(history, historyRevision) { history.canUndo }) { Text("Undo") }
+            TextButton(onClick = { stickers = history.redo(); historyRevision++; selectedId = stickers.lastOrNull()?.id ?: "" }, enabled = remember(history, historyRevision) { history.canRedo }) { Text("Redo") }
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             TextButton(onClick = { scope.launch { pages.getOrNull((pages.indexOfFirst { it.id == activePageId } - 1).coerceAtLeast(0))?.let { runCatching { switchToPage(it) }.onFailure { error -> status = error.message ?: "Page switch failed." } } } }, enabled = pages.indexOfFirst { it.id == activePageId } > 0) { Text("‹ Previous") }
@@ -189,56 +196,60 @@ fun StickerEditorRoute(onBack: () -> Unit = {}) {
                             selectedId = stickers.topmostAt(point)?.id ?: ""
                         }
                     }
+                    // One detector for one and two fingers, with a single Undo step per gesture.
                     .pointerInput(selectedId, zoom) {
-                        detectTransformGestures { centroid, pan, zoomChange, rotationChange ->
-                            val current = latestStickers.firstOrNull { it.id == selectedId } ?: return@detectTransformGestures
-                            if (current.layer.locked) return@detectTransformGestures
-                            val t = current.transform
-                            val updated = current.copy(transform = t.copy(
-                                x = t.x + pan.x / zoom,
-                                y = t.y + pan.y / zoom,
-                                width = (t.width * zoomChange).coerceIn(48f, 420f),
-                                height = (t.height * zoomChange).coerceIn(48f, 420f),
-                                rotationDegrees = t.rotationDegrees + rotationChange
-                            ))
-                            stickers = latestStickers.map { if (it.id == selectedId) updated else it }
-                            latestHistory.commit(stickers)
-                        }
-                    }
-                    .pointerInput(selectedId, zoom) {
-                        detectDragGestures(
-                            onDragStart = { start ->
-                                val current = latestStickers.firstOrNull { it.id == selectedId }
-                                if (current == null) activeHandle = "move" else {
-                                    val t = current.transform
-                                    val p = Point2D(start.x / zoom, start.y / zoom)
-                                    val resizeX = t.x + t.width
-                                    val resizeY = t.y + t.height
-                                    val rotateX = t.x + t.width / 2f
-                                    val rotateY = t.y - 26f
-                                    activeHandle = when {
-                                        hypot(p.x - resizeX, p.y - resizeY) < 28f -> "resize"
-                                        hypot(p.x - rotateX, p.y - rotateY) < 30f -> "rotate"
-                                        else -> "move"
-                                    }
-                                }
-                            },
-                            onDragEnd = { latestHistory.commit(latestStickers) },
-                            onDragCancel = { latestHistory.commit(latestStickers) }
-                        ) { change, drag ->
-                            change.consume()
-                            val current = latestStickers.firstOrNull { it.id == selectedId } ?: return@detectDragGestures
-                            if (current.layer.locked) return@detectDragGestures
-                            val t = current.transform
-                            val updated = when (activeHandle) {
-                                "resize" -> current.copy(transform = t.copy(
-                                    width = (t.width + drag.x / zoom).coerceIn(48f, 420f),
-                                    height = (t.height + drag.y / zoom).coerceIn(48f, 420f)
-                                ))
-                                "rotate" -> current.copy(transform = t.copy(rotationDegrees = t.rotationDegrees + drag.x * 0.8f / zoom))
-                                else -> current.copy(transform = t.copy(x = t.x + drag.x / zoom, y = t.y + drag.y / zoom))
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            val target = stickers.firstOrNull { it.id == selectedId } ?: return@awaitEachGesture
+                            if (target.layer.locked) return@awaitEachGesture
+                            val origin = target.transform
+                            val p = Point2D(down.position.x / zoom, down.position.y / zoom)
+                            val handle = when {
+                                hypot(p.x - (origin.x + origin.width), p.y - (origin.y + origin.height)) < 28f -> "resize"
+                                hypot(p.x - (origin.x + origin.width / 2f), p.y - (origin.y - 26f)) < 30f -> "rotate"
+                                else -> "move"
                             }
-                            stickers = latestStickers.map { if (it.id == selectedId) updated else it }
+                            var travelled = Offset.Zero
+                            var twoFingers = false
+                            var started = false
+                            do {
+                                val event = awaitPointerEvent()
+                                if (event.changes.count { it.pressed } >= 2) twoFingers = true
+                                var pan = event.calculatePan()
+                                val zoomChange = event.calculateZoom()
+                                val rotationChange = event.calculateRotation()
+                                if (!started) {
+                                    travelled += pan
+                                    started = twoFingers || travelled.getDistance() > viewConfiguration.touchSlop
+                                    pan = travelled
+                                }
+                                if (started) {
+                                    val dx = pan.x / zoom
+                                    val dy = pan.y / zoom
+                                    stickers = stickers.map { item ->
+                                        if (item.id != target.id) item else {
+                                            val t = item.transform
+                                            item.copy(transform = when {
+                                                twoFingers -> t.copy(
+                                                    x = t.x + dx,
+                                                    y = t.y + dy,
+                                                    width = (t.width * zoomChange).coerceIn(48f, 420f),
+                                                    height = (t.height * zoomChange).coerceIn(48f, 420f),
+                                                    rotationDegrees = t.rotationDegrees + rotationChange
+                                                )
+                                                handle == "resize" -> t.copy(
+                                                    width = (t.width + dx).coerceIn(48f, 420f),
+                                                    height = (t.height + dy).coerceIn(48f, 420f)
+                                                )
+                                                handle == "rotate" -> t.copy(rotationDegrees = t.rotationDegrees + dx * 0.8f)
+                                                else -> t.copy(x = t.x + dx, y = t.y + dy)
+                                            })
+                                        }
+                                    }
+                                    event.changes.forEach { if (it.positionChanged()) it.consume() }
+                                }
+                            } while (event.changes.any { it.pressed })
+                            if (started) commitHistory(stickers)
                         }
                     }
             ) {
@@ -306,7 +317,7 @@ fun StickerEditorRoute(onBack: () -> Unit = {}) {
                 val duplicate = source.copy(id = "${source.id}-${stickers.size}", title = "${source.title} Copy",
                     transform = source.transform.copy(x = source.transform.x + 24f, y = source.transform.y + 24f),
                     layer = source.layer.copy(zIndex = (stickers.maxOfOrNull { it.layer.zIndex } ?: 0L) + 1L))
-                stickers = stickers + duplicate; selectedId = duplicate.id; history.commit(stickers)
+                stickers = stickers + duplicate; selectedId = duplicate.id; commitHistory(stickers)
             }, enabled = selected != null) { Text("Duplicate") }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -319,7 +330,7 @@ fun StickerEditorRoute(onBack: () -> Unit = {}) {
             TextButton(onClick = {
                 val target = selected ?: return@TextButton
                 stickers = stickers.map { if (it.id == target.id) it.copy(layer = it.layer.copy(zIndex = (stickers.maxOfOrNull { item -> item.layer.zIndex } ?: 0L) + 1L)) else it }
-                history.commit(stickers)
+                commitHistory(stickers)
             }, enabled = selected != null) { Text("Bring Forward") }
         }
         stickers.sortedByDescending { it.layer.zIndex }.forEach { sticker ->
@@ -328,11 +339,11 @@ fun StickerEditorRoute(onBack: () -> Unit = {}) {
                 TextButton(onClick = { selectedId = sticker.id }) { Text(if (sticker.id == selectedId) "Selected" else "Select") }
                 TextButton(onClick = {
                     stickers = stickers.map { if (it.id == sticker.id) it.copy(layer = it.layer.copy(visible = !it.layer.visible)) else it }
-                    history.commit(stickers)
+                    commitHistory(stickers)
                 }) { Text(if (sticker.layer.visible) "Hide" else "Show") }
                 TextButton(onClick = {
                     stickers = stickers.map { if (it.id == sticker.id) it.copy(layer = it.layer.copy(locked = !it.layer.locked)) else it }
-                    history.commit(stickers)
+                    commitHistory(stickers)
                 }) { Text(if (sticker.layer.locked) "Unlock" else "Lock") }
             }
         }
