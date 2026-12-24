@@ -43,7 +43,7 @@ class StickerWorkspaceRepository(context: Context) {
         val pages = workspaceDao.getPagesForWorkspace(active.id)
         val activePage = pages.firstOrNull { it.id == active.activePageId } ?: pages.firstOrNull()
             ?: error("Active Mini World has no page")
-        val items = workspaceDao.getItems(activePage.id).map(StickerItemEntity::toDocument)
+        val items = workspaceDao.getItems(activePage.id).map { it.toDocument() }
         val paths = assetDao.getAll().associate { it.id to it.relativePath }
         return WorkspaceSnapshot(items, paths, active.id, activePage.id, active.name, active.visualStyleKey, activePage.name)
     }
@@ -55,7 +55,7 @@ class StickerWorkspaceRepository(context: Context) {
         val workspace = workspaceDao.getWorkspace(workspaceId) ?: error("Mini World not found")
         val page = workspaceDao.getPage(pageId)?.takeIf { it.workspaceId == workspaceId }
             ?: error("Page does not belong to this Mini World")
-        val items = workspaceDao.getItems(pageId).map(StickerItemEntity::toDocument)
+        val items = workspaceDao.getItems(pageId).map { it.toDocument() }
         val paths = assetDao.getAll().associate { it.id to it.relativePath }
         return WorkspaceSnapshot(items, paths, workspace.id, page.id, workspace.name, workspace.visualStyleKey, page.name)
     }
