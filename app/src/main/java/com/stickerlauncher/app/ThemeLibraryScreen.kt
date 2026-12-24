@@ -45,8 +45,6 @@ import androidx.compose.ui.unit.dp
 import com.stickerlauncher.core.database.StickerLauncherDatabase
 import com.stickerlauncher.core.database.ThemeEntity
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.Dispatchers
 
 @Composable
 fun ThemeLibraryScreen(database: StickerLauncherDatabase, filesDirectory: java.io.File, onBack: () -> Unit) {
