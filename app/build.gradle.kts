@@ -3,6 +3,10 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// Fixed signing key supplied by CI secrets; without it the default debug key is used.
+val signingPath = System.getenv("SIGNING_KEYSTORE_PATH")
+val signingPassword = System.getenv("SIGNING_PASSWORD")
+
 android {
     namespace = "com.stickerlauncher.app"
     compileSdk {
@@ -17,6 +21,18 @@ android {
         versionName = "0.1.0-foundation"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        if (!signingPath.isNullOrBlank() && !signingPassword.isNullOrBlank()) {
+            getByName("debug") {
+                storeFile = file(signingPath)
+                storePassword = signingPassword
+                keyAlias = "stickerlauncher"
+                keyPassword = signingPassword
+                storeType = "PKCS12"
+            }
+        }
     }
 
     buildFeatures {

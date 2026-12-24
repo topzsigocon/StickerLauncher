@@ -128,3 +128,7 @@
 - Stopped recycling evicted bitmaps that may still be drawn.
 - Corrected two failing unit tests and replaced deprecated createTempDir.
 - Added GitHub Actions workflows: CI with report artifact, and ZIP unpack and build.
+
+## Batch 0.12.2 — App icon and fixed signing
+- Added the adaptive launcher icon.
+- Added optional fixed signing from GitHub Actions secrets.
