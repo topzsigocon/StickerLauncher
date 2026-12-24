@@ -138,7 +138,7 @@ private fun StickerTile(label: String, glyph: String, modifier: Modifier = Modif
 
 @Composable
 private fun QuickAction(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Surface(onClick = onClick, modifier = modifier = modifier, shape = RoundedCornerShape(16.dp), color = Color.White, shadowElevation = 1.dp) {
+    Surface(onClick = onClick, modifier = modifier, shape = RoundedCornerShape(16.dp), color = Color.White, shadowElevation = 1.dp) {
         Box(Modifier.padding(vertical = 14.dp), contentAlignment = Alignment.Center) {
             Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Medium)
         }
