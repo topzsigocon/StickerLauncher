@@ -15,9 +15,23 @@ data class Transform2D(
     val opacity: Float = 1f
 ) {
     init {
-        require(width > 0f && height > 0f) { "Sticker dimensions must be positive" }
-        require(scaleX > 0f && scaleY > 0f) { "Sticker scale must be positive" }
-        require(opacity in 0f..1f) { "Opacity must be between 0 and 1" }
+        require(x.isFinite() && y.isFinite()) { "Sticker position must be finite" }
+        require(width.isFinite() && height.isFinite() && width > 0f && height > 0f) {
+            "Sticker dimensions must be finite and positive"
+        }
+        require((x + width).isFinite() && (y + height).isFinite()) {
+            "Sticker bounds must remain finite"
+        }
+        require(rotationDegrees.isFinite()) { "Sticker rotation must be finite" }
+        require(scaleX.isFinite() && scaleY.isFinite() && scaleX > 0f && scaleY > 0f) {
+            "Sticker scale must be finite and positive"
+        }
+        require((width * scaleX).isFinite() && (height * scaleY).isFinite()) {
+            "Scaled sticker dimensions must remain finite"
+        }
+        require(opacity.isFinite() && opacity in 0f..1f) {
+            "Opacity must be finite and between 0 and 1"
+        }
     }
 }
 
@@ -33,7 +47,19 @@ data class StickerStyle(
     val shadowEnabled: Boolean = true,
     val shadowRadius: Float = 8f,
     val shadowOpacity: Float = 0.22f
-)
+) {
+    init {
+        require(outlineWidth.isFinite() && outlineWidth >= 0f) {
+            "Outline width must be finite and non-negative"
+        }
+        require(shadowRadius.isFinite() && shadowRadius >= 0f) {
+            "Shadow radius must be finite and non-negative"
+        }
+        require(shadowOpacity.isFinite() && shadowOpacity in 0f..1f) {
+            "Shadow opacity must be finite and between 0 and 1"
+        }
+    }
+}
 
 data class StickerDocument(
     val id: String,

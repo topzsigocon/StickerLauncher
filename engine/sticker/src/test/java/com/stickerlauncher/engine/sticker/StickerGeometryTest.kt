@@ -23,6 +23,39 @@ class StickerGeometryTest {
         assertFalse(sticker(visible = false).contains(Point2D(60f, 60f)))
     }
 
+    @Test fun transformRejectsNonFinitePositionAndRotation() {
+        assertThrows(IllegalArgumentException::class.java) {
+            Transform2D(Float.NaN, 0f, 10f, 10f)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            Transform2D(0f, 0f, 10f, 10f, rotationDegrees = Float.POSITIVE_INFINITY)
+        }
+    }
+
+    @Test fun transformRejectsOverflowingBoundsAndScaledDimensions() {
+        assertThrows(IllegalArgumentException::class.java) {
+            Transform2D(Float.MAX_VALUE, 0f, Float.MAX_VALUE, 10f)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            Transform2D(0f, 0f, Float.MAX_VALUE, 10f, scaleX = 2f)
+        }
+    }
+
+    @Test fun transformRejectsNonFiniteScaleAndOpacity() {
+        assertThrows(IllegalArgumentException::class.java) {
+            Transform2D(0f, 0f, 10f, 10f, scaleX = Float.POSITIVE_INFINITY)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            Transform2D(0f, 0f, 10f, 10f, opacity = Float.NaN)
+        }
+    }
+
+    @Test fun stickerStyleRejectsInvalidDimensionsAndOpacity() {
+        assertThrows(IllegalArgumentException::class.java) { StickerStyle(outlineWidth = -1f) }
+        assertThrows(IllegalArgumentException::class.java) { StickerStyle(shadowRadius = Float.NaN) }
+        assertThrows(IllegalArgumentException::class.java) { StickerStyle(shadowOpacity = 1.1f) }
+    }
+
     @Test fun topmostVisibleStickerWins() {
         val low = sticker().copy(id = "low", layer = LayerProperties(1))
         val high = sticker().copy(id = "high", layer = LayerProperties(5))

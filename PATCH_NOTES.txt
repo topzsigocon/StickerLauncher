@@ -1,16 +1,35 @@
-STICKER LAUNCHER — DOCUMENTATION PATCH
-Checkpoint: Batch 0.12 documentation alignment
+STICKER LAUNCHER — PATCH NOTES
+Batch: 0.13 (part 2) — Sticker Geometry Hardening
+Patch type: focused source + tests + documentation
+Baseline: user-supplied StickerLauncher-main(2).zip repository
 
-FILES ADDED
-- MASTER_DEVELOPMENT_PROMPT.md
+CHANGED / ADDED
+- engine/sticker/src/main/java/com/stickerlauncher/engine/sticker/StickerDocument.kt
+- engine/sticker/src/test/java/com/stickerlauncher/engine/sticker/StickerGeometryTest.kt
+- quality/batch-0.13/StickerGeometryFiniteCheck.py
+- documentation/testing/BATCH-0.13-STICKER-GEOMETRY-HARDENING.md
+- README.md
+- CHANGELOG.md
+- MASTER_DEVELOPMENT_PROMPT.md (repository copy)
 
 PURPOSE
-Adds the consolidated project master prompt to the repository so future development agents can follow the approved project vision, architecture, security rules, batch workflow, patch delivery requirements, and permanent signing-key protection requirements.
+Reject invalid/non-finite sticker transform and style values, including arithmetic overflow, before they can affect geometry calculations. Add focused regression coverage and keep the project Master Prompt inside the repository.
 
-IMPORTANT
-- This is a documentation-only patch; no application source, CI workflow, signing configuration, keystore, or GitHub secret is changed.
-- The uploaded StickerLauncher-main(2).zip was byte-for-byte identical to StickerLauncher-main(1).zip.
-- The original full prompt wording could not be recovered verbatim from available history. The repository file is a consolidated copy based on approved project decisions and the current repository documentation.
+VALIDATION PERFORMED
+- Existing six source-contract suites: 93/93 passed.
+- New geometry source-contract suite: 13/13 passed.
+- Sticker engine main Kotlin sources compiled with kotlinc.
+- Constructor-invariant runtime smoke checks passed.
+- Android Gradle build and JUnit execution were not run here. GitHub CI must confirm integration.
+
+SIGNING / CI SAFETY
+- No signing key, keystore, password, alias, signing configuration, GitHub secret, or workflow file is included or changed.
+- Do not replace or regenerate the permanent signing key.
+- Existing .github workflow files are intentionally absent from this patch.
 
 UPLOAD
-Upload this ZIP to the repository root using the existing Unpack and Build workflow. The archive contains repository-root-relative paths and no wrapping project folder.
+1. Upload this single ZIP to the repository root.
+2. Let the existing Unpack and Build workflow unpack and run CI.
+3. Review the CI summary/artifacts and share any failure logs before the next batch.
+
+This ZIP contains only patch files at repository-relative paths. It does not contain a full repository.
