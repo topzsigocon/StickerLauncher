@@ -1,0 +1,16 @@
+STICKER LAUNCHER — DOCUMENTATION PATCH
+Checkpoint: Batch 0.12 documentation alignment
+
+FILES ADDED
+- MASTER_DEVELOPMENT_PROMPT.md
+
+PURPOSE
+Adds the consolidated project master prompt to the repository so future development agents can follow the approved project vision, architecture, security rules, batch workflow, patch delivery requirements, and permanent signing-key protection requirements.
+
+IMPORTANT
+- This is a documentation-only patch; no application source, CI workflow, signing configuration, keystore, or GitHub secret is changed.
+- The uploaded StickerLauncher-main(2).zip was byte-for-byte identical to StickerLauncher-main(1).zip.
+- The original full prompt wording could not be recovered verbatim from available history. The repository file is a consolidated copy based on approved project decisions and the current repository documentation.
+
+UPLOAD
+Upload this ZIP to the repository root using the existing Unpack and Build workflow. The archive contains repository-root-relative paths and no wrapping project folder.
