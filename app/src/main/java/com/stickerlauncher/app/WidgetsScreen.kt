@@ -18,9 +18,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -35,8 +38,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.unit.dp
+import com.stickerlauncher.core.designsystem.StickerUiTokens
 
 private const val HOST_ID = 1024
 private const val REQUEST_BIND = 2001
@@ -114,28 +118,62 @@ fun WidgetsScreen(controller: WidgetController, onBack: () -> Unit) {
     val density = LocalDensity.current
     LaunchedEffect(controller) { controller.refresh() }
 
-    Surface(Modifier.fillMaxSize()) {
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(StickerUiTokens.PagePadding),
+            verticalArrangement = Arrangement.spacedBy(StickerUiTokens.SectionSpacing)
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = onBack) { Text("Back") }
-                Text("Widgets", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-                Button(onClick = { choosing = true }) { Text("Add") }
+                Column(Modifier.weight(1f).padding(start = 4.dp)) {
+                    Text("Widgets", style = MaterialTheme.typography.headlineSmall)
+                    Text("Bring useful information to your canvas", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Button(onClick = { choosing = true }, shape = RoundedCornerShape(StickerUiTokens.ControlCorner)) { Text("Add") }
             }
-            if (controller.message.isNotEmpty()) Text(controller.message)
-            if (controller.widgetIds.isEmpty()) Text("No widgets yet. Tap Add to choose one.")
+            if (controller.message.isNotEmpty()) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+                    shape = RoundedCornerShape(StickerUiTokens.ControlCorner)
+                ) {
+                    Text(controller.message, Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onErrorContainer)
+                }
+            }
+            if (controller.widgetIds.isEmpty()) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(StickerUiTokens.CardCorner),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                ) {
+                    Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("▦", style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.primary)
+                        Text("Your widget space is ready", style = MaterialTheme.typography.titleMedium)
+                        Text("Add a widget to see useful information alongside your stickers.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Button(onClick = { choosing = true }, shape = RoundedCornerShape(StickerUiTokens.ControlCorner)) { Text("Choose a widget") }
+                    }
+                }
+            }
             controller.widgetIds.forEach { id ->
                 key(id) {
                     val info = controller.manager.getAppWidgetInfo(id)
                     if (info != null) {
                         val height = with(density) { info.minHeight.toDp() }.coerceIn(96.dp, 360.dp)
-                        AndroidView(
-                            factory = { context -> controller.host.createView(context, id, info) },
-                            modifier = Modifier.fillMaxWidth().height(height)
-                        )
-                        TextButton(onClick = { controller.remove(id) }) { Text("Remove") }
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(StickerUiTokens.CardCorner),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                        ) {
+                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                AndroidView(
+                                    factory = { context -> controller.host.createView(context, id, info) },
+                                    modifier = Modifier.fillMaxWidth().height(height)
+                                )
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                                    TextButton(onClick = { controller.remove(id) }) { Text("Remove widget") }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -153,12 +191,22 @@ fun WidgetsScreen(controller: WidgetController, onBack: () -> Unit) {
             onDismissRequest = { choosing = false },
             title = { Text("Choose a widget") },
             text = {
-                LazyColumn(Modifier.heightIn(max = 420.dp)) {
-                    items(providers) { (info, label) ->
-                        Text(label, Modifier.fillMaxWidth().clickable {
-                            choosing = false
-                            controller.add(info)
-                        }.padding(vertical = 14.dp))
+                if (providers.isEmpty()) {
+                    Text("No compatible widgets are currently available.")
+                } else {
+                    LazyColumn(Modifier.heightIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        items(providers) { (info, label) ->
+                            Surface(
+                                modifier = Modifier.fillMaxWidth().clickable {
+                                    choosing = false
+                                    controller.add(info)
+                                },
+                                shape = RoundedCornerShape(StickerUiTokens.ControlCorner),
+                                color = MaterialTheme.colorScheme.surfaceVariant
+                            ) {
+                                Text(label, Modifier.padding(horizontal = 14.dp, vertical = 14.dp), color = MaterialTheme.colorScheme.onSurface)
+                            }
+                        }
                     }
                 }
             },

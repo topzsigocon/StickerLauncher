@@ -205,9 +205,15 @@ The project documentation records Batch 0.9 as the last release-verified baselin
 
 The repository now includes an Unpack and Build workflow and a CI workflow. The user reports that the updated workflow is working. Treat that as user-reported status until the actual CI run/log is available in the conversation.
 
+## Approved visual direction – Professional Hybrid
+
+The user approved a Professional Hybrid design: a creative, playful sticker workspace paired with clean, organized professional menus, settings, and editing tools. Keep the UI language English. The default brand tokens are blue `#2563EB`, violet `#8B5CF6`, and green `#16A34A`. Use rounded cards around 16–24dp and controls around 12–16dp. Sticker visuals may use adjustable white borders, soft shadows, overlap, rotation, and transparency. Edit Mode may show selection outlines and handles; Lock Mode should hide editing affordances. Support light, dark, and system appearance as a continuing design requirement, while respecting Android 10+ compatibility.
+
+The visual direction is an implementation target, not a reason to replace functional behavior with static mockups. Apply shared design tokens and semantic theme colors across screens; preserve usability, accessibility, and responsive layouts. Batch 0.14 begins this work on Home and Widgets screens only. Do not claim the full application UI is complete until every major screen has been implemented and tested.
+
 ## 14. Current continuation priorities
 
-Continue from the latest user-supplied repository archive, not from an older generated ZIP. First reconcile the actual repository contents and CI evidence with this prompt and the existing architecture/testing documents. Then continue stabilization in small batches, prioritizing reproducible build correctness, test coverage, persistence safety, theme/workspace consistency, and Android 10+ compatibility.
+Continue from the latest user-supplied repository archive and the latest user-reported successful CI checkpoint, not from an older generated ZIP. Continue stabilization and implement the approved Professional Hybrid UI direction incrementally, prioritizing reproducible build correctness, test coverage, persistence safety, theme/workspace consistency, Android 10+ compatibility, and consistent UI behavior.
 
 Do not skip directly to new visual features while foundational build, persistence, data integrity, or security issues remain unresolved.
 

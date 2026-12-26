@@ -1,6 +1,6 @@
 # Sticker Launcher
 
-Personal-use native Android launcher project. Current development checkpoint: **Batch 0.13 (part 3) – Widget Provider Discovery Compatibility (WIP)**.
+Personal-use native Android launcher project. Current development checkpoint: **Batch 0.14 – UI Consistency Foundation (WIP)**.
 
 ## Requirements
 
@@ -40,3 +40,8 @@ Validation performed in the development environment: the new source-contract che
 ## Batch 0.13 (part 3) – Widget provider discovery compatibility
 
 Added the narrow Android package-visibility query for app-widget providers so `AppWidgetManager.installedProviders` can discover eligible widgets on Android 11+ without requesting broad package visibility. This is a manifest-level compatibility change; device behavior and GitHub CI remain the integration gate.
+
+
+## Batch 0.14 – UI Consistency Foundation
+
+Introduces shared Compose spacing/shape tokens, the approved blue-violet-green default palette, and the first implementation pass of the Professional Hybrid UI direction on Home and Widgets screens. Home and Widgets now scroll on shorter displays; widget empty/error/provider states have clearer presentation. Widget-host behavior is unchanged. Source-contract checks are included; Android Gradle and device validation remain pending GitHub CI.

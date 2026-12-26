@@ -1,3 +1,11 @@
+## Batch 0.14 – UI Consistency Foundation
+- Added shared Compose geometry tokens for spacing, cards, controls, and sticker tiles.
+- Aligned the default `sticker_cards` palette with the approved blue `#2563EB`, violet `#8B5CF6`, and green `#16A34A` brand colors.
+- Refined Home and Widgets screen surfaces, hierarchy, empty/error states, and shared shape usage.
+- Added vertical scrolling to Home and Widgets to keep controls reachable on shorter screens.
+- Preserved existing widget-host lifecycle and binding logic.
+- Added a 16-check UI source-contract suite; Android Gradle/device validation remains pending CI.
+
 ## Batch 0.13 (part 3) – Widget Provider Discovery Compatibility
 - Added the narrow `APPWIDGET_UPDATE` package-visibility query required to discover installed widget providers on Android 11+ under package visibility filtering.
 - Avoided broad `QUERY_ALL_PACKAGES` permission.

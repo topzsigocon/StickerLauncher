@@ -1,30 +1,27 @@
-STICKER LAUNCHER — PATCH NOTES
-Batch: 0.13 (part 3) — Widget Provider Discovery Compatibility
-Patch type: focused manifest + source-contract test + documentation
-Baseline: user-reported CI pass for Batch 0.13 part 2; local reconstruction from StickerLauncher-main(2).zip plus the exact part 2 patch
+Sticker Launcher – Batch 0.14: UI Consistency Foundation
 
-CHANGED / ADDED
-- app/src/main/AndroidManifest.xml
-- quality/batch-0.13/WidgetProviderVisibilityCheck.py
-- documentation/testing/BATCH-0.13-WIDGET-PROVIDER-VISIBILITY.md
+Purpose:
+Begin implementing the user-approved Professional Hybrid visual direction in the actual Compose UI.
+
+Changed/new repository paths:
+- core/designsystem/src/main/java/com/stickerlauncher/core/designsystem/StickerLauncherTheme.kt
+- core/designsystem/src/main/java/com/stickerlauncher/core/designsystem/StickerUiTokens.kt
+- feature/home/src/main/java/com/stickerlauncher/feature/home/HomeRoute.kt
+- app/src/main/java/com/stickerlauncher/app/WidgetsScreen.kt
+- quality/batch-0.14/UiConsistencyCheck.py
+- documentation/testing/BATCH-0.14-UI-CONSISTENCY.md
 - README.md
 - CHANGELOG.md
 - MASTER_DEVELOPMENT_PROMPT.md
+- PATCH_NOTES.txt
 
-PURPOSE
-Declare the narrow APPWIDGET_UPDATE package-visibility query so installed widget providers can be discovered on Android 11+ without broad QUERY_ALL_PACKAGES access. Preserve existing widget-host lifecycle handling.
+Validation:
+- Run: python quality/batch-0.14/UiConsistencyCheck.py
+- Android Gradle build / Compose compiler / emulator / device tests were not run locally.
+- GitHub CI is the required integration gate.
 
-VALIDATION
-- Run the new six-check source-contract suite before upload.
-- Android Gradle CI and device-level provider discovery remain required integration checks.
+Upload:
+Upload this ZIP at the repository root using the existing Unpack and Build workflow. Wait for GitHub CI before continuing.
 
-SIGNING / CI SAFETY
-- No signing key, keystore, password, alias, signing configuration, GitHub secret, or workflow file is included or changed.
-- Existing .github workflow files are intentionally absent from this patch.
-
-UPLOAD
-1. Upload this single ZIP to the repository root.
-2. Let the existing Unpack and Build workflow unpack and run CI.
-3. Share the CI result/logs before the next batch.
-
-This ZIP contains only patch files at repository-relative paths. It does not contain a full repository.
+Protected items:
+No .github workflows, signing config, keystore, passwords, or credentials are included or modified. Widget-host behavior and manifest permissions are unchanged.
