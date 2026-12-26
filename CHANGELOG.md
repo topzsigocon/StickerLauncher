@@ -70,3 +70,10 @@
 
 ## Batch 0.5 — Build Foundation
 - Added native Android modular project foundation.
+
+
+## Batch 0.14 Part 2 — Sticker Studio UI Consistency
+- Connected the Sticker Studio module to shared design-system UI tokens.
+- Aligned editor page padding, canvas corner treatment, layer rows, and page-management surfaces with the shared UI system.
+- Replaced the editor's neutral status text with a themed status surface for clearer save and interaction feedback.
+- Kept canvas palettes and sticker rendering behavior intact.

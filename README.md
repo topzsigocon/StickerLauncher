@@ -45,3 +45,7 @@ Added the narrow Android package-visibility query for app-widget providers so `A
 ## Batch 0.14 – UI Consistency Foundation
 
 Introduces shared Compose spacing/shape tokens, the approved blue-violet-green default palette, and the first implementation pass of the Professional Hybrid UI direction on Home and Widgets screens. Home and Widgets now scroll on shorter displays; widget empty/error/provider states have clearer presentation. Widget-host behavior is unchanged. Source-contract checks are included; Android Gradle and device validation remain pending GitHub CI.
+
+
+### UI consistency — Batch 0.14 Part 2
+Sticker Studio now consumes shared design-system spacing and corner tokens. Its status feedback and page-management surfaces use the active Material color scheme while preserving the existing per-world canvas palette.

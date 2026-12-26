@@ -20,6 +20,7 @@ dependencies {
     implementation(project(":engine:sticker"))
     implementation(project(":core:database"))
     implementation(project(":feature:worlds"))
+    implementation(project(":core:designsystem"))
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.foundation)

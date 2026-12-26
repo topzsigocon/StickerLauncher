@@ -229,3 +229,10 @@ Do not skip directly to new visual features while foundational build, persistenc
 ---
 
 **End of consolidated Master Development Prompt.**
+
+
+## UI Consistency Continuation — Batch 0.14 Part 2
+- Treat the shared `core:designsystem` tokens as the baseline for feature-screen spacing and corner treatments.
+- Sticker Studio must preserve its per-world canvas palette while using shared app-level tokens for surrounding chrome, status feedback, and page-management surfaces.
+- Keep editor gesture handling, persistence, history, and sticker rendering behavior unchanged during visual-only batches.
+- Validate the feature dependency graph and Android build in GitHub CI before accepting the patch.

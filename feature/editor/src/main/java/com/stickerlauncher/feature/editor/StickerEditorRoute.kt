@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import com.stickerlauncher.engine.sticker.*
 import com.stickerlauncher.core.database.WorkspacePageEntity
 import com.stickerlauncher.feature.worlds.WorldThemeIntegrationPolicy
+import com.stickerlauncher.core.designsystem.StickerUiTokens
 
 @Composable
 fun StickerEditorRoute(
@@ -170,7 +171,7 @@ fun StickerEditorRoute(
     }
 
     val palette = remember(canvasStyleKey) { CanvasPalette.fromStyleKey(canvasStyleKey) }
-    Column(Modifier.fillMaxSize().background(palette.page).padding(12.dp)) {
+    Column(Modifier.fillMaxSize().background(palette.page).padding(StickerUiTokens.PagePadding), verticalArrangement = Arrangement.spacedBy(StickerUiTokens.CardSpacing)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton(onClick = onBack) { Text("Back") }
             Column(Modifier.weight(1f)) {
@@ -199,7 +200,7 @@ fun StickerEditorRoute(
             TextButton(onClick = { managePagesExpanded = true }) { Text("Manage") }
         }
         Spacer(Modifier.height(6.dp))
-        Box(Modifier.weight(1f).fillMaxWidth().background(palette.stage, RoundedCornerShape(24.dp)).padding(8.dp)) {
+        Box(Modifier.weight(1f).fillMaxWidth().background(palette.stage, RoundedCornerShape(StickerUiTokens.LargeCardCorner)).padding(StickerUiTokens.CardSpacing)) {
             Canvas(
                 Modifier.fillMaxSize()
                     .pointerInput(stickers, zoom) {
@@ -320,8 +321,18 @@ fun StickerEditorRoute(
             Text(canvasStyleKey.replaceFirstChar { it.uppercase() }, Modifier.align(Alignment.TopEnd).padding(8.dp), color = palette.accent, style = MaterialTheme.typography.labelSmall)
         }
         Spacer(Modifier.height(10.dp))
-        Text(status, style = MaterialTheme.typography.bodySmall, color = Color.Gray)
-        Spacer(Modifier.height(8.dp))
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(StickerUiTokens.ControlCorner),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+        ) {
+            Text(
+                status,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { imagePicker.launch("image/*") }, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = if (canvasStyleKey == "arcade") Color(0xFF17152B) else Color.White)) { Text("+ Add Sticker") }
             OutlinedButton(onClick = {
@@ -346,7 +357,7 @@ fun StickerEditorRoute(
             }, enabled = selected != null) { Text("Bring Forward") }
         }
         stickers.sortedByDescending { it.layer.zIndex }.forEach { sticker ->
-            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp).background(if (sticker.id == selectedId) palette.stage else MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp)).padding(horizontal = 10.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp).background(if (sticker.id == selectedId) palette.stage else MaterialTheme.colorScheme.surface, RoundedCornerShape(StickerUiTokens.ControlCorner)).padding(horizontal = 10.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(sticker.title, Modifier.weight(1f))
                 TextButton(onClick = { selectedId = sticker.id }) { Text(if (sticker.id == selectedId) "Selected" else "Select") }
                 TextButton(onClick = {
@@ -372,11 +383,11 @@ fun StickerEditorRoute(
                 ) {
                     Text("Pages belong to $workspaceName. Each page keeps its own stickers and edit history.", style = MaterialTheme.typography.bodySmall)
                     pages.forEachIndexed { index, page ->
-                        Column(Modifier.fillMaxWidth().background(if (page.id == activePageId) Color(0xFFEAF2FF) else Color(0xFFF5F5F5), RoundedCornerShape(12.dp)).padding(8.dp)) {
+                        Column(Modifier.fillMaxWidth().background(if (page.id == activePageId) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(StickerUiTokens.ControlCorner)).padding(8.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
                                     Text(page.name, fontWeight = if (page.id == activePageId) FontWeight.Bold else FontWeight.Normal)
-                                    if (page.id == activePageId) Text("Current page", style = MaterialTheme.typography.labelSmall, color = Color(0xFF2367B2))
+                                    if (page.id == activePageId) Text("Current page", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                                 }
                                 TextButton(onClick = {
                                     renamePageId = page.id

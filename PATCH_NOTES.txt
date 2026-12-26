@@ -1,27 +1,7 @@
-Sticker Launcher – Batch 0.14: UI Consistency Foundation
+Sticker Launcher — Batch 0.14 Part 2: Sticker Studio UI Consistency
 
-Purpose:
-Begin implementing the user-approved Professional Hybrid visual direction in the actual Compose UI.
+Apply this patch at the repository root using the existing Unpack and Build workflow.
 
-Changed/new repository paths:
-- core/designsystem/src/main/java/com/stickerlauncher/core/designsystem/StickerLauncherTheme.kt
-- core/designsystem/src/main/java/com/stickerlauncher/core/designsystem/StickerUiTokens.kt
-- feature/home/src/main/java/com/stickerlauncher/feature/home/HomeRoute.kt
-- app/src/main/java/com/stickerlauncher/app/WidgetsScreen.kt
-- quality/batch-0.14/UiConsistencyCheck.py
-- documentation/testing/BATCH-0.14-UI-CONSISTENCY.md
-- README.md
-- CHANGELOG.md
-- MASTER_DEVELOPMENT_PROMPT.md
-- PATCH_NOTES.txt
+This patch aligns Sticker Studio chrome with the shared design system. It does not alter editor gestures, geometry, persistence, history, widget hosting, signing, or GitHub workflows.
 
-Validation:
-- Run: python quality/batch-0.14/UiConsistencyCheck.py
-- Android Gradle build / Compose compiler / emulator / device tests were not run locally.
-- GitHub CI is the required integration gate.
-
-Upload:
-Upload this ZIP at the repository root using the existing Unpack and Build workflow. Wait for GitHub CI before continuing.
-
-Protected items:
-No .github workflows, signing config, keystore, passwords, or credentials are included or modified. Widget-host behavior and manifest permissions are unchanged.
+GitHub CI remains the required Android build/integration gate.
