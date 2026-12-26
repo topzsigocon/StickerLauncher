@@ -144,6 +144,7 @@ Persistence must be resilient: transactional operations where consistency matter
 - Prevent path traversal, archive bombs, symlink escape, unsafe deserialization, and accidental data loss.
 - Make destructive operations explicit and recoverable where practical.
 - Respect Android background execution, launcher lifecycle, widget host requirements, package visibility, and OS restrictions.
+- Declare the narrow `android.appwidget.action.APPWIDGET_UPDATE` package-visibility query when enumerating installed widget providers; do not request broad package visibility solely for widget discovery.
 - Explain platform limitations honestly; do not claim capabilities Android does not permit.
 - Test behavior on Android 10+ and add version-aware fallbacks for newer platform APIs.
 

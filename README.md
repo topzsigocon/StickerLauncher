@@ -1,6 +1,6 @@
 # Sticker Launcher
 
-Personal-use native Android launcher project. Current development checkpoint: **Batch 0.13 (part 2) – Sticker Geometry Hardening (WIP)**.
+Personal-use native Android launcher project. Current development checkpoint: **Batch 0.13 (part 3) – Widget Provider Discovery Compatibility (WIP)**.
 
 ## Requirements
 
@@ -35,3 +35,8 @@ The current working baseline is the user-supplied GitHub repository archive. The
 Sticker transform and style models now reject non-finite values, invalid opacity ranges, non-positive dimensions/scales, and arithmetic overflow in bounds or scaled dimensions. This prevents invalid geometry from entering hit-testing, rendering, and persisted sticker state through normal model construction. Focused JUnit regression tests and a repeatable source-contract check were added.
 
 Validation performed in the development environment: the new source-contract check passed 13/13; all six existing source-contract suites passed 93/93; the platform-independent sticker engine Kotlin sources compiled with `kotlinc`, and constructor-invariant smoke checks passed. The Android Gradle build and JUnit execution were not run in this environment, so CI remains the integration gate.
+
+
+## Batch 0.13 (part 3) – Widget provider discovery compatibility
+
+Added the narrow Android package-visibility query for app-widget providers so `AppWidgetManager.installedProviders` can discover eligible widgets on Android 11+ without requesting broad package visibility. This is a manifest-level compatibility change; device behavior and GitHub CI remain the integration gate.

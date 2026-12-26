@@ -1,3 +1,8 @@
+## Batch 0.13 (part 3) – Widget Provider Discovery Compatibility
+- Added the narrow `APPWIDGET_UPDATE` package-visibility query required to discover installed widget providers on Android 11+ under package visibility filtering.
+- Avoided broad `QUERY_ALL_PACKAGES` permission.
+- Added a repeatable source-contract check for the manifest query and existing widget-host lifecycle hooks.
+
 # Changelog
 
 ## Batch 0.13 (part 2) – Sticker Geometry Hardening
