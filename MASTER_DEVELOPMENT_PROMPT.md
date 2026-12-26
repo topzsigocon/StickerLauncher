@@ -236,3 +236,11 @@ Do not skip directly to new visual features while foundational build, persistenc
 - Sticker Studio must preserve its per-world canvas palette while using shared app-level tokens for surrounding chrome, status feedback, and page-management surfaces.
 - Keep editor gesture handling, persistence, history, and sticker rendering behavior unchanged during visual-only batches.
 - Validate the feature dependency graph and Android build in GitHub CI before accepting the patch.
+
+## 16. Batch 0.14 Part 3 — Mini Worlds UI
+
+The Mini Worlds management screen now follows the Professional Hybrid direction with adaptive cards, five distinct world-style palettes, a visual canvas preview treatment, an active-world summary, per-world page counts, and an explicit switch action. Creating a new world allows choosing one of the existing `MiniWorldStyle` values. Existing repository operations for switching, favorites, rename, reorder, duplication, deletion, and page management must remain intact.
+
+The adaptive grid uses a 292dp minimum card width so compact phones retain a single-column layout while wider screens can show multiple cards. Keep the world canvas appearance sourced from the persisted `WorkspaceEntity.visualStyleKey`; do not couple it to the installed application theme. Do not change Room schema or repository semantics solely for UI polish.
+
+Batch 0.14 Part 3 is a source/UI implementation checkpoint only until GitHub CI and device validation pass. The source-contract check is `quality/batch-0.14/MiniWorldsUiCheck.py`. Full Android Gradle/Compose compilation, responsive runtime layout, accessibility/TalkBack, and physical-device validation remain external verification gates.

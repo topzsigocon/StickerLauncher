@@ -1,7 +1,23 @@
-Sticker Launcher — Batch 0.14 Part 2: Sticker Studio UI Consistency
+Sticker Launcher — Batch 0.14 Part 3: Mini Worlds UI
 
-Apply this patch at the repository root using the existing Unpack and Build workflow.
+PATCH CONTENTS
+- app/src/main/java/com/stickerlauncher/app/MiniWorldsScreen.kt
+- documentation/testing/BATCH-0.14-PART-3-MINI-WORLDS-UI.md
+- quality/batch-0.14/MiniWorldsUiCheck.py
+- MASTER_DEVELOPMENT_PROMPT.md
+- PATCH_NOTES.txt
 
-This patch aligns Sticker Studio chrome with the shared design system. It does not alter editor gestures, geometry, persistence, history, widget hosting, signing, or GitHub workflows.
+WHAT CHANGED
+- Responsive adaptive Mini World cards with five distinct visual identities.
+- Clear active-world summary and switch feedback.
+- Per-world page counts and style selection for newly created worlds.
+- Preserved world management, favorite, duplication, deletion, and page operations.
 
-GitHub CI remains the required Android build/integration gate.
+UPLOAD
+Upload the ZIP contents at the GitHub repository root using the existing Unpack and Build workflow. Do not upload this patch into a nested folder. Wait for CI before treating the patch as integrated.
+
+SAFETY
+No signing files, credentials, .github workflow files, database schema, or migration files are included. The permanent signing key is untouched.
+
+VALIDATION STATUS
+The source-contract check is included. Android Gradle/Compose compilation and device validation were not run locally; GitHub CI is the required integration gate.

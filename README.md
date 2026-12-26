@@ -1,6 +1,6 @@
 # Sticker Launcher
 
-Personal-use native Android launcher project. Current development checkpoint: **Batch 0.14 – UI Consistency Foundation (WIP)**.
+Personal-use native Android launcher project. Current development checkpoint: **Batch 0.14 Part 3 – Mini Worlds UI (WIP; awaiting GitHub CI validation)**.
 
 ## Requirements
 

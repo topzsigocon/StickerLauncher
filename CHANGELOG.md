@@ -1,3 +1,9 @@
+## Batch 0.14 Part 3 — Mini Worlds UI
+- Reworked Mini Worlds into an adaptive card grid with distinct Scrapbook, Minimal, Arcade, Celebration, and Sticker Cards visual identities.
+- Added active-world summary, per-world page counts, clear switch feedback, and style selection when creating a world.
+- Preserved the existing world and page management repository actions.
+- Added a design preview and an 11-check Mini Worlds UI source-contract suite; Android Gradle/device validation remains pending GitHub CI.
+
 ## Batch 0.14 – UI Consistency Foundation
 - Added shared Compose geometry tokens for spacing, cards, controls, and sticker tiles.
 - Aligned the default `sticker_cards` palette with the approved blue `#2563EB`, violet `#8B5CF6`, and green `#16A34A` brand colors.
